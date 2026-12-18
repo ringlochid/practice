@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js"> </script>
+  
+  <title>Frontend Mentor | Newsletter sign-up form with success message</title>
+</head>
+<body>
+
+  <div id="sign-in-panel" class="formpanel is-open">
+    <div class="subintro"> 
+      <div>
+        <h1>
+        Stay updated!
+        </h1>
+        <p>
+          Join 60,000+ product managers receiving monthly updates on:
+        </p>
+      </div> 
+      <div class="introlist">
+        <div><img src="./assets/images/icon-list.svg" alt="icon-list"></div>
+        <div>Product discovery and building what matters</div>
+        <div><img src="./assets/images/icon-list.svg" alt="icon-list"></div>
+        <div>Measuring to ensure updates are a success</div>
+        <div><img src="./assets/images/icon-list.svg" alt="icon-list"></div>
+        <div>And much more!</div>
+      </div>
+      <div>
+        <form id="sign_in_form" action="./" novalidate>
+          <div>
+            <div class="mail-box-lable">
+              <label for="email"><strong>Email address</strong></label>
+              <span id="mail-error" class="input-error"></span>
+            </div>
+            <input class="email-box" id="email" name="email" type="email" 
+            placeholder="email@company.com" autocomplete="email" 
+            inputmode="email" minlength="5" maxlength="50" required/>
+          </div>
+          <button type="submit" class="sub-btn">Subscribe to monthly newsletter</button>
+        </form>
+      </div>
+    </div>
+    <div>
+      <img class="sign-up-ill-img" src="./assets/images/illustration-sign-up-desktop.svg" alt="illustration-sign-up-desktop">
+    </div>
+  </div>
+
+  <div id="succeed-panel" class="formpanel">
+    <div><img src="./assets/images/icon-success.svg" alt="success" class="successimg"></div>
+    <div>
+      <h1>Thanks for subscribing!</h1>
+      <p> A confirmation email has been sent to <strong id="confirm-email"></strong>. Please open it and click the button inside to confirm your subscription.</p>
+    </div>
+    <div>
+      <button id="dismiss_suc_msg">Dismiss message</button>
+    </div>
+  </div>
+
+  <!-- Sign-up form start -->
+
+  <!-- Sign-up form end -->
+
+  <!-- Success message start -->
+
+  <!-- Success message end -->
+</body>
+</html>

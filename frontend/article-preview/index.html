@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <link href="./style/style.css" rel="stylesheet">
+  <script src="./javascript/main.js"></script>
+  
+  <title>Frontend Mentor | Article preview component</title>
+
+  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+</head>
+<body>
+  <div class="card">
+    <div>
+      <img src="./images/drawers.jpg" alt="drawers" class="furnimg">
+    </div>
+    <div class="cardcontent">
+      <h1>Shift the overall look and feel by adding these wonderful 
+      touches to furniture in your home</h1>
+
+      <p id="cardcontentmessage">Ever been in a room and felt like something was missing? Perhaps 
+      it felt slightly bare and uninviting. I’ve got some simple tips 
+      to help you make any room feel complete.</p>
+
+      <div class="cardcontentbottom">
+        <div>
+          <img src="./images/avatar-michelle.jpg" alt="avatar" class="avatarimg">
+        </div>
+
+        <div>
+          <strong>Michelle Appleton</strong>
+            <br>
+          <div id="date">28 Jun 2020</div>
+        </div>
+
+        <div class="share-wrapper">
+          <button class="share-btn" type="button" aria-label="Share">
+            <img src="./images/icon-share.svg" alt="">
+          </button>
+            <div id="share-popover" class="share-popover"  hidden>
+            <span class="share-label">Share</span>
+            <a href="https://www.facebook.com/sharer/sharer.php?u=https://your-page"
+              target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook">
+              <img src="./images/icon-facebook.svg" alt="facebook">
+            </a>
+            <a href="https://twitter.com/intent/tweet?url=https://your-page"
+              target="_blank" rel="noopener noreferrer" aria-label="Share on X/Twitter">
+              <img src="./images/icon-twitter.svg" alt="twitter">
+            </a>
+            <a href="https://www.pinterest.com/pin/create/button/?url=https://your-page"
+              target="_blank" rel="noopener noreferrer" aria-label="Share on Pinterest">
+              <img src="./images/icon-pinterest.svg" alt="printerest">
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</body>
+</html>

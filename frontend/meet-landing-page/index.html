@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;900&display=swap" rel="stylesheet" />
+
+  <title>Meet landing page</title>
+
+  <style>
+    :root {
+      --color-white: #FAFAFA;
+      --color-slate-900: #28283D;
+      --color-slate-600: #87879D;
+      --color-cyan-600: #4D96A9;
+      --color-cyan-300: #8FE3F9;
+      --color-purple-600: #855FB1;
+    }
+
+    * { box-sizing: border-box; }
+
+    button:hover {
+      cursor: pointer;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--color-white);
+      font-family: "Red Hat Display", sans-serif;
+      overflow-x: hidden;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body { min-height: 100dvh; }
+
+    main {
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    .logo-area {
+      padding: 3rem 0;
+      margin-bottom: 2rem;
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .hero {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      overflow-x: clip; 
+      row-gap: 3rem;
+    }
+
+    .hero-image-full {
+      order: 1;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-image-full img {
+      width: 110%;
+      max-width: none;
+      height: auto;
+      display: block;
+    }
+
+    .hero-image-left,
+    .hero-image-right {
+      display: none;
+    }
+
+    .text-content {
+      order: 2;
+      flex: 0 0 100%;
+      max-width: 30rem;
+      padding: 0 1.5rem;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .text-content h1 {
+      color: var(--color-slate-900);
+      font-size: 2.5rem;
+      font-weight: 900;
+      line-height: 1.1;
+      margin: 0 0 1.5rem 0;
+    }
+
+    .text-content p {
+      color: var(--color-slate-600);
+      font-size: 1rem;
+      font-weight: 500;
+      line-height: 1.5;
+      margin: 0 0 2rem 0;
+    }
+
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .button-blue, .button-purple {
+      padding: 1rem 2.5rem;
+      border-radius: 2rem;
+      border: none;
+      font-weight: 900;
+      cursor: pointer;
+      font-size: 1rem;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .button-blue {
+      background: var(--color-cyan-600);
+      color: var(--color-white);
+      gap: 0.25rem;
+    }
+
+    .button-blue:hover {
+      background: #71C0D4;
+    }
+
+    .button-blue .version {
+      color: var(--color-cyan-300);
+    }
+
+    .button-purple {
+      background: var(--color-purple-600);
+      color: var(--color-white);
+    }
+
+    .button-purple:hover {
+      background: #B18BDD;
+    }
+
+    @media (min-width: 768px) {
+      .buttons { flex-direction: row; }
+
+      .hero-image-full { display: none; }
+      .hero-image-left,
+      .hero-image-right { display: flex; }
+      
+      .hero-image-left,
+      .hero-image-right {
+        width: 50%;
+      }
+
+      .hero-image-left img  {width: 100%; transform: translateX(-2rem); }
+      .hero-image-right img {width: 100%; transform: translateX( 2rem); }
+      
+      .text-content h1 { font-size: 3rem; }
+    }
+
+    @media (min-width: 1440px) {
+      main {
+        min-width: 100%;
+        width: 100svw;
+      }
+
+      .hero {
+        flex-wrap: nowrap;
+        width: 100%;
+        justify-content: space-between;
+        padding: 0;
+        /* overflow: hidden; Removed to fix height collapse */
+      }
+
+      .hero-image-full { display: none; }
+      .hero-image-left,
+      .hero-image-right { display: flex; }
+
+      .hero-image-left,
+      .hero-image-right {
+        flex: 0 0 23rem;
+        height: 18.94rem;
+        min-width: 0;
+      }
+
+      .hero-image-left  { order: 1; justify-content: flex-start; }
+      .text-content     { order: 2; flex: 0 0 28rem; max-width: 28rem; padding: 0; }
+      .hero-image-right { order: 3; justify-content: flex-end; }
+
+      .text-content h1 { font-size: 4rem; }
+
+      .hero-image-left img  { transform: translateX(-2rem); }
+      .hero-image-right img { transform: translateX( 2rem); }
+
+      .hero-image-left img,
+      .hero-image-right img {
+        height: 100%;
+        width: auto;
+        display: block;
+      }
+    }
+
+    .step-separator {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 3.5rem;
+    }
+
+    .step-line {
+      width: 1px;
+      height: 5.25rem;
+      background-color: var(--color-slate-600);
+      opacity: 0.25;
+    }
+
+    .step-circle {
+      width: 3.5rem;
+      height: 3.5rem;
+      background-color: var(--color-white);
+      border: 1px solid rgba(135, 135, 157, 0.25);
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      
+      color: var(--color-slate-600);
+      font-weight: 900;
+      font-size: 1rem;
+      position: relative;
+      background-clip: padding-box;
+    }
+
+    .section-images {
+      width: 100%;
+      padding: 4rem 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      max-width: 1440px;
+    }
+
+    .section-images img {
+      width: 100%;
+      height: auto;
+      border-radius: 0.5rem;
+      display: block;
+    }
+
+    @media (min-width: 768px) {
+       .section-images {
+         grid-template-columns: repeat(4, 1fr);
+         gap: 1.5rem;
+         padding: 5rem 2.5rem;
+       }
+    }
+
+    @media (min-width: 1440px) {
+      .section-images {
+        padding: 6rem 10.25rem;
+        gap: 2rem;
+      }
+    }
+
+    .feature-text {
+      text-align: center;
+      padding: 0 1.5rem;
+      max-width: 35rem; /* Limit width for readability */
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .feature-text h2 {
+      text-transform: uppercase;
+      letter-spacing: 0.25rem;
+      color: var(--color-cyan-600);
+      font-size: 1rem;
+      font-weight: 900;
+      margin: 0 0 1rem 0;
+    }
+
+    .feature-text h3 {
+      font-size: 2rem;
+      line-height: 1.1;
+      font-weight: 900;
+      color: var(--color-slate-900);
+      margin: 0 0 2rem 0;
+      max-width: 28rem;
+    }
+
+    .feature-text p {
+      color: var(--color-slate-600);
+      font-size: 1rem;
+      line-height: 1.6;
+      font-weight: 500;
+      margin: 0 0 4rem 0;
+    }
+
+    @media (min-width: 768px) {
+      .feature-text h3 { font-size: 2.5rem; }
+    }
+
+    .footer-cta {
+      width: 100%;
+      position: relative;
+      background-image: url('./assets/mobile/image-footer.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 6rem 1.5rem 4rem 1.5rem;
+      color: var(--color-white);
+      margin-top: -1.75rem; 
+    }
+
+    .footer-cta::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: rgba(77, 150, 169, 0.9);
+      z-index: 1;
+    }
+
+    .footer-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 35rem;
+    }
+
+    .footer-content h2 {
+      font-size: 2rem;
+      font-weight: 900;
+      line-height: 1.1;
+      margin: 0 0 2rem 0;
+    }
+
+    .footer-content p {
+      font-size: 1.125rem;
+      line-height: 1.6;
+      font-weight: 500;
+      margin: 0 0 2rem 0;
+    }
+
+    @media (min-width: 768px) {
+      .footer-cta {
+        background-image: url('./assets/tablet/image-footer.jpg');
+        padding: 5rem 2.5rem 4rem 2.5rem;
+      }
+      .footer-content h2 { font-size: 2.5rem; }
+    }
+
+    @media (min-width: 1440px) {
+      .footer-cta {
+        background-image: url('./assets/desktop/image-footer.jpg');
+        padding: 7rem 2.5rem 6.5rem 2.5rem;
+        flex-direction: row;
+        justify-content: center;
+        gap: 8rem;
+        text-align: left;
+      }
+      
+      .footer-content {
+         align-items: flex-start;
+         text-align: left;
+         max-width: 30rem;
+      }
+      
+      .footer-content h2,
+      .footer-content p { margin-bottom: 0; }
+      
+      .footer-content h2 { margin-bottom: 1rem; }
+      
+      .footer-button-container {
+        position: relative;
+        z-index: 2;
+      }
+    }
+
+    .step-circle-secondary {
+      background: var(--color-white);
+      z-index: 3;
+    }
+    
+    .footer-button-container {
+      z-index: 2;
+    }
+
+    .footer-button-container .version{color: var(--color-purple-300, #D9B8FF); margin-left: 0.25rem;}
+
+    @media (min-width: 1440px) {
+      .footer-button-container {
+        position: relative;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <div class="logo-area">
+      <img src="./assets/logo.svg" alt="logo" />
+    </div>
+
+    <div class="hero">
+      <div class="hero-image-full">
+        <img src="./assets/tablet/image-hero.png" alt="hero" />
+      </div>
+
+      <div class="hero-image-left">
+        <img src="./assets/desktop/image-hero-left.png" alt="hero left" />
+      </div>
+
+      <div class="hero-image-right">
+        <img src="./assets/desktop/image-hero-right.png" alt="hero right" />
+      </div>
+
+      <div class="text-content">
+        <h1>Group Chat for Everyone</h1>
+        <p>Meet makes it easy to connect with others face-to-face virtually and collaborate across any device.</p>
+
+        <div class="buttons">
+          <button class="button-blue" type="button">
+            Download <span class="version">v1.3</span>
+          </button>
+          <button class="button-purple" type="button">
+            What is it?
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-separator">
+      <div class="step-line"></div>
+      <div class="step-circle">01</div>
+    </div>
+
+    <div class="section-images">
+      <img src="./assets/desktop/image-woman-in-videocall.jpg" alt="Woman in videocall" />
+      <img src="./assets/desktop/image-women-videochatting.jpg" alt="Women videochatting" />
+      <img src="./assets/desktop/image-men-in-meeting.jpg" alt="Men in meeting" />
+      <img src="./assets/desktop/image-man-texting.jpg" alt="Man texting" />
+    </div>
+
+    <div class="feature-text">
+      <h2>Built for modern use</h2>
+      <h3>Smarter meetings, all in one place</h3>
+      <p>Send messages, share files, show your screen, and record your meetings — all in one workspace. Control who can join with invite-only team access, data encryption, and data export.</p>
+    </div>
+
+    <div class="step-separator">
+      <div class="step-line"></div>
+      <div class="step-circle step-circle-secondary">02</div>
+    </div>
+
+    <div class="footer-cta">
+      <div class="footer-content">
+        <h2>Experience more together</h2>
+        <p>Stay connected with reliable HD meetings and unlimited one-on-one and group video sessions.</p>
+      </div>
+      
+      <div class="footer-button-container">
+        <button class="button-purple" type="button">
+          Download <span class="version"> v1.3</span>
+        </button>
+      </div>
+    </div>
+
+  </main>
+</body>
+</html>

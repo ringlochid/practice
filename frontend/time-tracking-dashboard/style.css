@@ -1,0 +1,227 @@
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500&display=swap');
+
+:root {
+    --clr-bg: hsl(226, 43%, 10%);
+    --clr-card-bg: hsl(235, 46%, 20%);
+    --clr-text-muted: hsl(236, 100%, 87%);
+    --clr-primary: hsl(246, 80%, 60%);
+    --clr-work: hsl(15, 100%, 70%);
+    --clr-play: hsl(195, 74%, 62%);
+    --clr-study: hsl(348, 100%, 68%);
+    --clr-exercise: hsl(145, 58%, 55%);
+    --clr-social: hsl(264, 64%, 52%);
+    --clr-self-care: hsl(43, 84%, 65%);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Rubik', sans-serif;
+    background-color: var(--clr-bg);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+    line-height: 1.4;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+p,
+h1,
+h2 {
+    margin: 0;
+}
+
+main.cards-base {
+    width: min(1100px, 100%);
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.profolio-card {
+    background-color: var(--clr-card-bg);
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.profolio-card-above {
+    background-color: var(--clr-primary);
+    border-radius: 20px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.profolio-card-avatar img {
+    width: 80px;
+    border: 3px solid white;
+    border-radius: 50%;
+}
+
+.profolio-card-info p {
+    color: var(--clr-text-muted);
+    font-size: 0.95rem;
+}
+
+.profolio-card-info h1 {
+    font-size: 2.4rem;
+    font-weight: 300;
+}
+
+.profolio-card-option {
+    background-color: var(--clr-card-bg);
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.time-option {
+    color: var(--clr-text-muted);
+    cursor: pointer;
+    font-weight: 300;
+    transition: color 0.2s ease;
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    text-align: left;
+}
+
+.time-option:hover,
+.time-option:focus {
+    color: white;
+}
+
+.time-option--active {
+    color: white;
+}
+
+.cards-column {
+    display: contents;
+}
+
+.data-card {
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+}
+
+.data-card-theme {
+    position: relative;
+    border-radius: 20px 20px 0 0;
+    overflow: hidden;
+    height: 60px;
+    padding-right: 1.5rem;
+}
+
+.data-card-theme img {
+    position: absolute;
+    top: 0;
+    right: 1.5rem;
+}
+
+.data-card-display {
+    background-color: var(--clr-card-bg);
+    margin-top: -20px;
+    padding: 2.5rem 1.75rem 2.75rem;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    transition: background-color 0.2s ease;
+    position: relative;
+    z-index: 2;
+}
+
+.data-card-display:hover {
+    background-color: hsl(235, 45%, 30%);
+}
+
+.data-card-display h1 {
+    font-size: 2.5rem;
+    font-weight: 300;
+}
+
+.data-card-display p {
+    color: var(--clr-text-muted);
+    font-size: 0.95rem;
+}
+
+.data-card-display-lable {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.data-card-display-lable h2{
+    font-size: medium;
+}
+
+.data-card-display-lable img {
+
+    width: 20px;
+    height: 5px;
+}
+
+.data-card-work .data-card-theme {
+    background-color: var(--clr-work);
+}
+
+.data-card-play .data-card-theme {
+    background-color: var(--clr-play);
+}
+
+.data-card-study .data-card-theme {
+    background-color: var(--clr-study);
+}
+
+.data-card-exercise .data-card-theme {
+    background-color: var(--clr-exercise);
+}
+
+.data-card-social .data-card-theme {
+    background-color: var(--clr-social);
+}
+
+.data-card-self-care .data-card-theme {
+    background-color: var(--clr-self-care);
+}
+
+@media (min-width: 768px) {
+    body {
+        padding: 4rem;
+    }
+
+    .profolio-card-option {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (min-width: 1024px) {
+    .cards-base {
+        grid-template-columns: repeat(4, minmax(220px, 1fr));
+        grid-auto-rows: 1fr;
+    }
+
+    .profolio-card {
+        grid-row: span 2;
+    }
+}

@@ -1,0 +1,27 @@
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+class Solution:
+    def generateTrees(self, n: int) -> List[Optional[TreeNode]]:
+        if n == 0:
+            return []
+
+        def constructor(start, end):
+            if start > end:
+                return [None]
+            res = []
+            for i in range(start, end + 1):
+                left = constructor(start, i - 1)
+                right = constructor(i + 1, end)
+                for le in left:
+                    for ri in right:
+                        root = TreeNode(i)
+                        root.left = le
+                        root.right = ri
+                        res.append(root)
+            return res
+
+        return constructor(1, n)

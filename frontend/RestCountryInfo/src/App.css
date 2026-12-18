@@ -1,0 +1,654 @@
+#root {
+  min-height: 100svh;
+  min-width: 100svw;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: var(--bg-primary);
+}
+
+.header-container {
+  display: flex;
+  height: 5rem;
+  justify-content: center;
+  align-items: center;
+  background: var(--bg-header);
+  box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+}
+
+.header {
+  width: 90%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header h1 {
+  color: var(--text-primary);
+  font-family: "Nunito Sans";
+  font-size: var(--font-size-base);
+  font-style: normal;
+  font-weight: 800;
+  line-height: var(--line-height-tight);
+}
+
+.header-theme-container {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-100, 0.5rem);
+  position: relative;
+}
+
+.header-theme-container input[type="checkbox"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+}
+
+.header-theme-container label {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-100, 0.5rem);
+}
+
+.header-theme-container label svg {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+}
+
+.header-theme-container label svg:hover {
+  cursor: pointer;
+}
+
+.header-theme-container label span {
+  display: block;
+  color: var(--text-primary);
+  font-feature-settings: 'liga' off, 'clig' off;
+
+  font-family: "Nunito Sans";
+  font-size: var(--font-size-xs);
+  font-style: normal;
+  font-weight: 600;
+  line-height: var(--line-height-snug);
+}
+
+main {
+  width: 100%;
+  height: 100%;
+  max-height: 90svh;
+  display: flex;
+  flex-direction: column;
+  place-items: center;
+  padding: 3rem 0rem var(--spacing-800, 4rem);
+  gap: 3rem;
+}
+
+.loading-container {
+  width: 100%;
+  height: 60svh;
+  display: grid;
+  place-items: center;
+}
+
+.loading-container h2 {
+  color: var(--text-primary);
+  text-align: center;
+
+  /* desktop/text-preset-3 */
+  font-family: "Plus Jakarta Sans";
+  font-size: var(--font-size-text-preset-5, 1.5rem);
+  font-style: normal;
+  font-weight: 700;
+  line-height: 125%;
+  /* 1.40625rem */
+}
+
+.error-container {
+  width: 100%;
+  height: 60svh;
+  display: grid;
+  place-items: center;
+}
+
+.error-container h2 {
+  color: var(--error-color);
+  text-align: center;
+
+  /* desktop/text-preset-3 */
+  font-family: "Plus Jakarta Sans";
+  font-size: var(--font-size-text-preset-5, 1.5rem);
+  font-style: normal;
+  font-weight: 700;
+  line-height: 125%;
+  /* 1.40625rem */
+}
+
+.country-cards-container {
+  width: 100%;
+  max-width: 80rem;
+  min-height: 80svh;
+  display: grid;
+  align-self: center;
+  grid-template-columns: repeat(auto-fill, 16.5rem);
+  justify-content: center;
+  gap: var(--spacing-500, 2.5rem);
+  overflow-x: hidden;
+  overflow-y: scroll;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.country-card {
+  display: flex;
+  width: 16.5rem;
+  height: 21rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-0, 0);
+  overflow: hidden;
+  border-radius: 0.3125rem;
+  background: var(--bg-secondary);
+  box-shadow: 0 0 7px 2px rgba(0, 0, 0, 0.10);
+  text-decoration: none;
+}
+
+.country-card-image-container {
+  width: 16.5rem;
+  height: 10rem;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.country-card-image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  object-position: center;
+}
+
+.country-card-details {
+  display: flex;
+  width: 16.5rem;
+  height: 11rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-0, 0);
+  overflow-y: scroll;
+  scrollbar-width: none;
+}
+
+.country-stats {
+  margin-top: 1.37rem;
+  margin-left: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.country-stats h2 {
+  color: var(--text-primary);
+  font-feature-settings: 'liga' off, 'clig' off;
+
+  /* Text Preset 3 - Nunito Sans ExtaBold - 18px - 145% Line Height - 0px Line Spacing */
+  font-family: "Nunito Sans";
+  font-size: var(--font-size-md);
+  font-style: normal;
+  font-weight: 800;
+  line-height: var(--line-height-normal);
+}
+
+.country-stats p {
+  color: var(--text-primary);
+  font-family: "Nunito Sans";
+  font-size: var(--font-size-sm);
+  font-style: normal;
+  font-weight: 300;
+  line-height: var(--line-height-tight);
+}
+
+.country-stats strong {
+  font-weight: 600;
+}
+
+.search-bar-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 80rem;
+  align-items: flex-start;
+  gap: var(--spacing-500, 2.5rem);
+  padding: var(--spacing-0, 0) var(--spacing-200, 1rem);
+
+  @media (width >=768px) {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  @media (width >=768px) {
+    padding: var(--spacing-0, 0) var(--spacing-600, 3rem);
+  }
+}
+
+.search-wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-150, 0.75rem);
+}
+
+.search-container {
+  display: flex;
+  width: 100%;
+  height: 3rem;
+  padding: var(--spacing-0, 0) var(--spacing-400, 2rem);
+  justify-content: flex-start;
+  align-items: center;
+  gap: var(--spacing-0, 0);
+  border-radius: 0.3125rem;
+  background: var(--bg-secondary);
+  box-shadow: 0 2px 9px 0 rgba(0, 0, 0, 0.05);
+
+  @media (width >=768px) {
+    width: 30rem;
+    height: 3.5rem;
+  }
+}
+
+.search-container.error {
+  border: 1px solid var(--error-color);
+}
+
+.search-error-message {
+  color: var(--error-color);
+
+  /* desktop/text-preset-5 */
+  font-family: "Plus Jakarta Sans";
+  font-size: var(--font-size-text-preset-5, 0.875rem);
+  font-style: normal;
+  font-weight: 500;
+  line-height: 150%;
+  /* 1.3125rem */
+}
+
+.search-bar {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: var(--spacing-300, 1.5rem);
+}
+
+
+.search-bar svg {
+  width: 0.97225rem;
+  height: 0.97225rem;
+  color: var(--icon-color);
+}
+
+.search-bar input {
+  flex: 1;
+  border: none;
+  outline: none;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-secondary);
+
+  color: var(--text-secondary);
+  font-feature-settings: 'liga' off, 'clig' off;
+  /* Text Preset 5 (Regular) - Nunito Sans Regular - 14px - 145% Line Height - 0px Line Spacing */
+  font-family: "Nunito Sans";
+  font-size: var(--font-size-sm);
+  font-style: normal;
+  font-weight: 400;
+  line-height: var(--line-height-normal);
+}
+
+.filter-container {
+  display: flex;
+  width: 12.5rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-100, 0.5rem);
+  position: relative;
+
+  color: var(--colors-grey-950, #111517);
+  font-feature-settings: 'liga' off, 'clig' off;
+
+  /* Text Preset 6 (Regular) - Nunito Sans Regular - 12px - 135% Line Height - 0px Line Spacing */
+  font-family: "Nunito Sans";
+  font-size: var(--font-size-xs);
+  font-style: normal;
+  font-weight: 400;
+  line-height: var(--line-height-snug);
+}
+
+.region-list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: var(--spacing-200, 1rem) var(--spacing-300, 1.5rem);
+  align-items: flex-start;
+  gap: var(--spacing-100, 0.5rem);
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  left: 0;
+  z-index: 10;
+  border-radius: 0.3125rem;
+  background: var(--bg-secondary);
+  box-shadow: 0 2px 9px 0 rgba(0, 0, 0, 0.05);
+  list-style: none;
+  margin: 0;
+}
+
+.region-item {
+  width: 100%;
+  padding: 0.25rem 0;
+  cursor: pointer;
+  color: var(--text-primary);
+  transition: opacity 0.2s;
+}
+
+.region-item:hover {
+  opacity: 0.7;
+}
+
+.filter-dropdown {
+  display: flex;
+  width: 12.5rem;
+  height: 3rem;
+  padding: var(--spacing-0, 0) var(--spacing-300, 1.5rem);
+  justify-content: center;
+  align-items: center;
+  border-radius: 0.3125rem;
+  background: var(--bg-secondary);
+  box-shadow: 0 2px 9px 0 rgba(0, 0, 0, 0.05);
+  cursor: pointer;
+
+  @media (width > 440px) {
+    height: 3.5rem;
+  }
+}
+
+.filter-header {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--text-primary);
+}
+
+.filter-header span {
+  margin: 0;
+  padding: 0;
+}
+
+.filter-header svg {
+  width: 0.625rem;
+  height: 0.375rem;
+  flex-shrink: 0;
+  transition: transform 0.175s ease-in-out;
+  color: var(--text-primary);
+}
+
+.filter-header svg.expanded {
+  transform: rotate(180deg);
+}
+
+.detail-page-container {
+  margin-top: 0.5rem;
+  height: calc(100% - 0.5rem);
+  width: 19.99rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-800, 4rem);
+  overflow-x: hidden;
+  overflow-y: scroll;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+
+  @media (767px<width <1440px) {
+    gap: var(--spacing-700, 3.5rem);
+    width: 35.59rem;
+  }
+
+  @media (width >=1440px) {
+    gap: var(--spacing-1000, 5rem);
+    width: 79.87rem;
+  }
+}
+
+.back-btn {
+  display: flex;
+  width: 6.5rem;
+  height: 2rem;
+  padding: var(--spacing-0, 0);
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacing-0, 0);
+  border-radius: 0.125rem;
+  background: var(--bg-secondary);
+  box-shadow: 0 0 7px 0 rgba(0, 0, 0, 0.10);
+
+  @media (width >=768px) {
+    width: 8.5rem;
+    height: 2.5rem;
+  }
+}
+
+.back-btn-content {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--spacing-100, 0.5rem);
+}
+
+.back-btn-content svg {
+  width: 1.387rem;
+  height: 1.32581rem;
+  color: var(--text-primary);
+}
+
+.back-btn-content span {
+  display: block;
+  color: var(--text-primary);
+  font-feature-settings: 'liga' off, 'clig' off;
+
+  /* Text Preset 4 (Light) - Nunito Sans Light - 16px - 200% Line Height - 0px Line Spacing */
+  font-family: "Nunito Sans";
+  font-size: var(--font-size-base);
+  font-style: normal;
+  font-weight: 300;
+  line-height: var(--line-height-loose);
+}
+
+.country-info {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-600, 3rem);
+  align-self: stretch;
+
+  @media (width >=768px) {
+    gap: var(--spacing-700, 3.5rem);
+  }
+
+  @media (width >=1440px) {
+    flex-direction: row;
+    gap: 0;
+    justify-content: space-between;
+  }
+}
+
+.country-info img {
+  width: 100%;
+  object-fit: fill;
+  object-position: center;
+  height: fit-content;
+
+  @media (width >=768px) {
+    width: 35.59rem;
+  }
+
+  @media (width >=1440px) {
+    width: 34.98rem;
+  }
+}
+
+.country-detail-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-400, 2rem);
+  align-self: stretch;
+  align-items: start;
+
+  @media (width >=768px) {
+    gap: var(--spacing-300, 1.5rem);
+  }
+
+  @media (width >=1440px) {
+    gap: var(--spacing-800, 4rem);
+  }
+}
+
+.country-detail-stats-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-200, 1rem);
+  align-self: stretch;
+  flex: 1;
+
+  @media (width >=768px) {
+    gap: var(--spacing-300, 1.5rem);
+  }
+
+  @media (width >=1440px) {
+    width: 37.38rem;
+  }
+}
+
+.country-detail-stats-container h1 {
+  color: var(--text-primary);
+  font-feature-settings: 'liga' off, 'clig' off;
+
+  /* Text Preset 2 - Nunito Sans ExtaBold - responsive 24px → 32px */
+  font-family: "Nunito Sans";
+  font-size: var(--font-size-xl);
+  font-style: normal;
+  font-weight: 800;
+  line-height: var(--line-height-tight);
+}
+
+.country-detail-stats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-100, 1rem);
+  align-self: stretch;
+  align-items: start;
+
+  @media (width >=768px) {
+    flex-direction: row;
+    gap: 0;
+    justify-content: space-between;
+  }
+}
+
+.country-detail-stats-main-container .country-detail-stats-sub-container {
+  @media (width >=768px) {
+    max-width: 16rem;
+  }
+}
+
+.country-detail-stats-key {
+  margin-top: 1rem;
+  color: var(--text-primary);
+  font-family: "Nunito Sans";
+  font-size: var(--font-size-sm);
+  font-style: normal;
+  font-weight: 600;
+  line-height: var(--line-height-loose);
+}
+
+.country-detail-stats-value {
+  color: var(--text-primary);
+  font-family: "Nunito Sans";
+  font-size: var(--font-size-sm);
+  font-style: normal;
+  font-weight: 300;
+  line-height: var(--line-height-loose);
+}
+
+.country-detail-stats-value::before {
+  content: ' ';
+}
+
+.country-detail-stats-border-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-200, 1rem);
+  align-self: stretch;
+  align-items: start;
+
+  @media (width >=768px) {
+    flex-direction: row;
+  }
+}
+
+.country-detail-stats-border-container h2 {
+  color: var(--text-primary);
+  font-family: "Nunito Sans";
+  font-size: var(--font-size-base);
+  font-style: normal;
+  font-weight: 600;
+  line-height: var(--line-height-relaxed);
+
+  @media (width >=768px) {
+    width: 8rem;
+  }
+}
+
+.country-detail-stats-border {
+  flex: 1;
+  align-self: stretch;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-200, 1rem);
+}
+
+.country-detail-stats-border-btn {
+  display: flex;
+  width: 100%;
+  height: 1.75rem;
+  padding: var(--spacing-0, 0);
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacing-0, 0);
+  border-radius: 0.125rem;
+  background: var(--bg-secondary);
+  box-shadow: 0 0 4px 1px rgba(0, 0, 0, 0.10);
+
+  text-decoration: none;
+}
+
+.country-detail-stats-border-btn span {
+  color: var(--text-primary);
+  font-feature-settings: 'liga' off, 'clig' off;
+
+  /* Text Preset 6 (Light) - Nunito Sans Light - 12px - 135% Line Height - 0px Line Spacing */
+  font-family: "Nunito Sans";
+  font-size: var(--font-size-xs);
+  font-style: normal;
+  font-weight: 300;
+  line-height: var(--line-height-snug);
+}

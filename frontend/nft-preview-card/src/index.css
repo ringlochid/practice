@@ -1,0 +1,20 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* Colors — matching Figma token names */
+  --color-colors-blue-950: #0D192C;
+  --color-colors-blue-900: #15263F;
+  --color-colors-blue-800: #2E405A;
+  --color-colors-blue-500: #8BACD9;
+  --color-colors-cyan-400: #00FFF8;
+  --color-colors-white: #FFFFFF;
+
+  /* Font */
+  --font-outfit: "Outfit", sans-serif;
+
+  /* Spacing */
+  --spacing-100: 8px;
+  --spacing-200: 16px;
+  --spacing-300: 24px;
+}
